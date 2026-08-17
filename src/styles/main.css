@@ -1,0 +1,201 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import './variables.css';
+
+/* Global Reset & Base Styles */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  background-color: var(--cream);
+  color: var(--charcoal);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Loading Overlay */
+#loader-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--cream);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s var(--ease-standard), visibility 0.6s var(--ease-standard);
+}
+
+#loader-overlay.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-bar-container {
+  width: 240px;
+  height: 3px;
+  background-color: rgba(201, 169, 110, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.loader-bar {
+  width: 0%;
+  height: 100%;
+  background-color: var(--gold);
+  transition: width 0.2s ease-out;
+}
+
+.loader-text {
+  font-family: var(--font-display);
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--deep-warm);
+}
+
+/* Fixed Navigation Bar */
+.main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-10);
+  background-color: transparent;
+  border: none;
+  transition: background-color 0.3s var(--ease-standard), box-shadow 0.3s var(--ease-standard), padding 0.3s var(--ease-standard);
+}
+
+.main-nav.scrolled {
+  background-color: var(--white);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  padding: var(--space-4) var(--space-10);
+}
+
+.nav-brand {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--charcoal);
+  text-decoration: none;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--charcoal);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.nav-cta {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  background-color: var(--gold);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.nav-cta:hover {
+  background-color: var(--deep-warm);
+  transform: translateY(-1px);
+}
+
+/* Sections General Layout */
+section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* Canvas Container Styles */
+.canvas-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.canvas-container canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.canvas-overlay-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-standard), transform 0.8s var(--ease-standard);
+  pointer-events: none;
+  z-index: 10;
+  width: 90%;
+  max-width: 800px;
+}
+
+.canvas-overlay-text.revealed {
+  opacity: 1;
+  transform: translate(-50%, -50%) translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 767px) {
+  .main-nav {
+    padding: var(--space-4) var(--space-5);
+  }
+  .main-nav.scrolled {
+    padding: var(--space-3) var(--space-5);
+  }
+  .nav-links {
+    display: none; /* Hide default nav links on mobile for minimal scaffold */
+  }
+}
