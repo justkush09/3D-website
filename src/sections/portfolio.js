@@ -1,188 +1,234 @@
+import { projectsData } from '../data/projectsData.js';
+
 export function initPortfolio() {
   const section = document.getElementById('portfolio');
   if (!section) return;
 
-  const projects = [
-    {
-      name: "Andheri Residence",
-      category: "RESIDENTIAL",
-      image: "/frames1/ezgif-frame-045.png",
-      location: "Private Residence • 3,200 sq.ft"
-    },
-    {
-      name: "Lower Parel Office",
-      category: "COMMERCIAL",
-      image: "/frames1/ezgif-frame-140.png",
-      location: "Corporate Suite • 5,800 sq.ft"
-    },
-    {
-      name: "Bandra Villa",
-      category: "RESIDENTIAL",
-      image: "/frames2/ezgif-frame-075.png",
-      location: "Heritage Restoration • 4,500 sq.ft"
-    },
-    {
-      name: "Worli Penthouse",
-      category: "RESIDENTIAL",
-      image: "/frames2/ezgif-frame-160.png",
-      location: "Skyline Suite • 4,100 sq.ft"
-    },
-    {
-      name: "Juhu Townhouse",
-      category: "RESIDENTIAL",
-      image: "/frames1/ezgif-frame-240.png",
-      location: "Coastal Property • 3,800 sq.ft"
-    },
-    {
-      name: "BKC Studio",
-      category: "COMMERCIAL",
-      image: "/frames2/ezgif-frame-260.png",
-      location: "Design Agency • 2,900 sq.ft"
-    }
-  ];
-
-  const cardsHtml = projects
-    .map((project, idx) => `
-      <div class="portfolio-card" style="width: 360px; flex-shrink: 0; scroll-snap-align: start;">
-        
-        <!-- Architectural Image Container -->
-        <div class="portfolio-img-wrap" style="width: 360px; height: 480px; border-radius: 3px; overflow: hidden; position: relative; background-color: #1A1A1A; cursor: pointer;">
-          
-          <img class="portfolio-visual-bg" src="${project.image}" alt="${project.name}" style="width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);">
-
-          <!-- Inner Architectural Number Tag -->
-          <div style="position: absolute; top: 16px; right: 16px; font-family: var(--font-display); font-size: 32px; color: rgba(255,255,255,0.75); font-weight: 300; text-shadow: 0 2px 10px rgba(0,0,0,0.5); pointer-events: none;">
-            0${idx + 1}
-          </div>
-
-          <!-- Bottom Subtle Gradient & Meta Tag -->
-          <div style="position: absolute; bottom: 0; left: 0; right: 0; padding: 24px; background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0) 100%); pointer-events: none;">
-            <span style="font-family: var(--font-body); font-size: 11px; color: rgba(255,255,255,0.9); letter-spacing: 0.1em; text-transform: uppercase;">
-              ${project.location}
-            </span>
-          </div>
-
-          <!-- Hover Dark Overlay -->
-          <div class="portfolio-hover-overlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(26, 26, 26, 0.45); opacity: 0; transition: opacity 0.4s ease; display: flex; align-items: center; justify-content: center; pointer-events: none;">
-            <span style="font-family: var(--font-body); font-size: 13px; font-weight: 500; color: #FFFFFF; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid #C9A96E; padding-bottom: 4px;">
-              View Project &rarr;
-            </span>
-          </div>
-
+  const projectCardsHtml = projectsData
+    .map(
+      (project) => `
+      <div class="portfolio-card" data-id="${project.id}">
+        <!-- Image Container -->
+        <div class="portfolio-img-wrap">
+          <img src="${project.cardImage}" alt="${project.title}" class="portfolio-visual-bg" />
         </div>
 
-        <!-- Project Meta Details -->
-        <h3 style="font-family: var(--font-display); font-size: 22px; color: #1A1A1A; font-weight: 400; margin-top: 18px; margin-bottom: 4px; line-height: 1.2;">
-          ${project.name}
-        </h3>
-
-        <p style="font-family: var(--font-body); font-size: 11px; color: #C9A96E; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; margin: 0;">
-          ${project.category}
-        </p>
-
+        <!-- Card Footer -->
+        <div class="portfolio-card-footer">
+          <h3 class="portfolio-card-title">${project.title}</h3>
+          <p class="portfolio-card-category">${project.category}</p>
+          <p class="portfolio-card-meta">${project.location} &bull; ${project.area}</p>
+        </div>
       </div>
-    `)
+    `
+    )
     .join('');
 
   section.innerHTML = `
-    <div class="portfolio-section-wrapper" style="background-color: #FFFFFF; padding: 80px 0 100px; width: 100%; box-sizing: border-box; overflow: hidden;">
-      
-      <!-- Centered Section Header -->
-      <div style="text-align: center; max-width: 600px; margin: 0 auto 40px; padding: 0 20px;">
-        <p style="font-family: var(--font-body); font-size: 10px; font-weight: 500; color: #C9A96E; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px;">
-          OUR WORK
-        </p>
-        <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); color: #1A1A1A; font-weight: 400; line-height: 1.1; margin-bottom: 12px;">
-          SELECTED PROJECTS
-        </h2>
-        <p style="font-family: var(--font-body); font-size: 16px; color: #666666; font-weight: 300; line-height: 1.5; margin: 0 auto; max-width: 50ch;">
-          A collection of spaces we've had the privilege to design
-        </p>
+    <div class="portfolio-section-wrapper">
+      <!-- Section Header -->
+      <div class="portfolio-header-container">
+        <p class="portfolio-eyebrow">OUR WORK</p>
+        <h2 class="portfolio-main-title">SELECTED PROJECTS</h2>
+        <div class="portfolio-accent-line"></div>
+        <p class="portfolio-subtitle">Thoughtful interiors for modern living, wherever home may be.</p>
       </div>
 
-      <!-- Horizontal Scroll Gallery Container -->
-      <div id="portfolio-gallery-container" class="portfolio-gallery-container">
-        ${cardsHtml}
+      <!-- 4-Column Responsive Grid -->
+      <div class="portfolio-grid-container" id="portfolio-grid">
+        ${projectCardsHtml}
       </div>
 
+      <!-- Centered Action Button -->
+      <div class="portfolio-bottom-actions">
+        <button class="portfolio-view-all-btn" id="portfolio-view-all-btn" type="button">
+          VIEW ALL PROJECTS &rarr;
+        </button>
+      </div>
     </div>
 
     <style>
-      .portfolio-gallery-container {
+      .portfolio-section-wrapper {
+        padding: 100px 0 120px;
+        background-color: #FAF8F5;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .portfolio-header-container {
+        max-width: 800px;
+        margin: 0 auto 56px;
+        text-align: center;
+        padding: 0 24px;
+      }
+
+      .portfolio-eyebrow {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        color: #C9A96E;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .portfolio-main-title {
+        font-family: var(--font-display, 'Playfair Display', serif);
+        font-size: clamp(2.4rem, 4.2vw, 3.6rem);
+        color: #1A1A1A;
+        font-weight: 400;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+        margin-bottom: 16px;
+      }
+
+      .portfolio-accent-line {
+        width: 48px;
+        height: 2px;
+        background-color: #C9A96E;
+        margin: 0 auto 20px;
+      }
+
+      .portfolio-subtitle {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 15px;
+        color: #666666;
+        font-weight: 300;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* 4-Column Responsive Grid */
+      .portfolio-grid-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        max-width: 1360px;
+        margin: 0 auto 50px;
+        padding: 0 32px;
+        box-sizing: border-box;
+      }
+
+      .portfolio-card {
         display: flex;
-        gap: 24px;
-        overflow-x: auto;
-        padding: 20px 60px 48px;
-        scrollbar-width: none;
-        -ms-overflow-style: none;
-        scroll-snap-type: x mandatory;
-        cursor: grab;
-        user-select: none;
-        -webkit-overflow-scrolling: touch;
+        flex-direction: column;
+        width: 100%;
+        background-color: #FFFFFF;
+        border-radius: 6px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
       }
 
-      .portfolio-gallery-container::-webkit-scrollbar {
-        display: none;
+      .portfolio-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
       }
 
-      .portfolio-gallery-container.active-drag {
-        cursor: grabbing;
-        scroll-snap-type: none;
+      .portfolio-img-wrap {
+        width: 100%;
+        aspect-ratio: 4 / 5;
+        position: relative;
+        overflow: hidden;
+        background-color: #1A1A1A;
       }
 
-      .portfolio-img-wrap:hover .portfolio-visual-bg {
-        transform: scale(1.04);
+      .portfolio-visual-bg {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transition: transform 0.5s ease;
       }
 
-      .portfolio-img-wrap:hover .portfolio-hover-overlay {
-        opacity: 1 !important;
+      .portfolio-card:hover .portfolio-visual-bg {
+        transform: scale(1.03);
       }
 
-      @media (max-width: 767px) {
-        .portfolio-gallery-container {
-          padding: 20px 20px 40px !important;
-          gap: 16px !important;
+      /* White Card Footer */
+      .portfolio-card-footer {
+        padding: 20px 18px 22px;
+        background-color: #FFFFFF;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .portfolio-card-title {
+        font-family: var(--font-display, 'Playfair Display', serif);
+        font-size: 17px;
+        color: #1A1A1A;
+        font-weight: 500;
+        margin: 0;
+        line-height: 1.25;
+        letter-spacing: -0.01em;
+      }
+
+      .portfolio-card-category {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        color: #C9A96E;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin: 0;
+      }
+
+      .portfolio-card-meta {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 12px;
+        color: #888888;
+        font-weight: 400;
+        margin: 0;
+      }
+
+      /* View All Projects Button */
+      .portfolio-bottom-actions {
+        display: flex;
+        justify-content: center;
+        padding: 0 20px;
+      }
+
+      .portfolio-view-all-btn {
+        background: transparent;
+        color: #555555;
+        border: 1px solid #C9A96E;
+        padding: 12px 32px;
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        cursor: pointer;
+        transition: background 0.3s ease, color 0.3s ease;
+      }
+
+      .portfolio-view-all-btn:hover {
+        background: #C9A96E;
+        color: #FFFFFF;
+      }
+
+      /* Responsive Breakpoints */
+      @media (max-width: 1024px) {
+        .portfolio-grid-container {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px;
+          padding: 0 24px;
         }
-        .portfolio-card, .portfolio-img-wrap {
-          width: 280px !important;
+      }
+
+      @media (max-width: 640px) {
+        .portfolio-section-wrapper {
+          padding: 60px 0 80px;
         }
-        .portfolio-img-wrap {
-          height: 380px !important;
+        .portfolio-grid-container {
+          grid-template-columns: 1fr;
+          gap: 24px;
+          padding: 0 20px;
         }
       }
     </style>
   `;
-
-  // JS Drag-to-Scroll Mechanics
-  const gallery = document.getElementById('portfolio-gallery-container');
-  if (!gallery) return;
-
-  let isDown = false;
-  let startX;
-  let scrollLeft;
-
-  gallery.addEventListener('mousedown', (e) => {
-    isDown = true;
-    gallery.classList.add('active-drag');
-    startX = e.pageX - gallery.offsetLeft;
-    scrollLeft = gallery.scrollLeft;
-  });
-
-  gallery.addEventListener('mouseleave', () => {
-    isDown = false;
-    gallery.classList.remove('active-drag');
-  });
-
-  gallery.addEventListener('mouseup', () => {
-    isDown = false;
-    gallery.classList.remove('active-drag');
-  });
-
-  gallery.addEventListener('mousemove', (e) => {
-    if (!isDown) return;
-    e.preventDefault();
-    const x = e.pageX - gallery.offsetLeft;
-    const walk = (x - startX) * 1.5;
-    gallery.scrollLeft = scrollLeft - walk;
-  });
 }

@@ -1,394 +1,424 @@
-import gsap from 'gsap';
-
 export function initBeforeAfter() {
   const section = document.getElementById('before-after');
   if (!section) return;
 
   section.innerHTML = `
-    <div class="ba-section-wrapper" style="background-color: #2D2B27; color: var(--white); width: 100%; position: relative; overflow: hidden;">
+    <div class="ba-showcase-wrapper">
       
-      <!-- Centered Header Block -->
-      <div style="padding: 80px 20px 40px; text-align: center; max-width: 800px; margin: 0 auto;">
-        <p style="font-family: var(--font-body); font-size: 10px; font-weight: 500; color: #C9A96E; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 12px;">
-          TRANSFORMATION
-        </p>
+      <!-- Centered Section Header with Generous Navbar Clearance -->
+      <div class="ba-header">
+        <p class="reveal-init ba-eyebrow">TRANSFORMATION</p>
 
-        <h2 class="ba-main-heading" style="font-family: var(--font-display); color: var(--white); font-weight: 400; line-height: 1.05; margin-bottom: 14px;">
-          BEFORE & AFTER
+        <h2 class="mask-reveal-block ba-title">
+          <span class="mask-reveal-text">BEFORE & AFTER</span>
         </h2>
 
-        <p style="font-family: var(--font-body); font-size: 16px; color: rgba(255, 255, 255, 0.6); font-weight: 300; margin-bottom: 20px;">
-          Drag to reveal the transformation
+        <div class="line-draw-x ba-line"></div>
+
+        <p class="reveal-init ba-subtext">
+          See the transformation from an existing space to a curated luxury residence.
         </p>
-
-        <!-- Oscillating Arrow Indicator -->
-        <div style="display: flex; justify-content: center; align-items: center;">
-          <svg class="ba-oscillate-svg" width="32" height="16" viewBox="0 0 32 16" fill="none" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 4L3 8L7 12"></path>
-            <path d="M3 8H29"></path>
-            <path d="M25 4L29 8L25 12"></path>
-          </svg>
-        </div>
       </div>
 
-      <!-- Full-Width Drag Reveal Slider Container -->
-      <div id="ba-slider-container" class="ba-slider-container">
-        
-        <!-- Layer 1 (Bottom): AFTER Image -->
-        <div class="ba-layer ba-after-layer">
-          <div class="ba-after-visual">
-            <div style="position: absolute; top: 50%; right: 12%; transform: translateY(-50%); text-align: right; pointer-events: none; max-width: 450px;">
-              <span style="font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2.5rem); color: var(--charcoal); letter-spacing: 2px; display: block;">CURATED LUXURY RESIDENCE</span>
-              <p style="font-family: var(--font-body); font-size: 12px; color: var(--deep-warm); margin-top: 6px; letter-spacing: 1px;">TAILORED INTERIOR & ILLUMINATION</p>
+      <!-- Main Showcase Container for Interactive Slider -->
+      <div class="ba-image-container reveal-init" id="ba-container">
+        <div class="ba-slider-frame" id="ba-slider-frame" role="region" aria-label="Before and after image comparison slider">
+          
+          <!-- BEFORE Base Image (Bottom Layer - Traditional Room) -->
+          <img 
+            src="/before-interior.jpg" 
+            alt="Original room before redesign showing floral sofa, window, ceiling fan, and clock" 
+            class="ba-img ba-img-before" 
+            draggable="false"
+          />
+
+          <!-- AFTER Clipped Image (Top Layer - Redesigned Room) -->
+          <div class="ba-after-wrapper" id="ba-after-wrapper">
+            <img 
+              src="/after-interior.jpg" 
+              alt="Redesigned luxury room showing cream sectional sofa, architectural lighting, fireplace, and shelving" 
+              class="ba-img ba-img-after" 
+              draggable="false"
+            />
+          </div>
+
+          <!-- Corner Labels -->
+          <div class="ba-label ba-label-before">BEFORE</div>
+          <div class="ba-label ba-label-after">AFTER</div>
+
+          <!-- Draggable Divider Line & Circular Handle -->
+          <div class="ba-divider-line" id="ba-divider">
+            <div 
+              class="ba-handle" 
+              id="ba-handle" 
+              aria-label="Before and after slider control" 
+              role="slider" 
+              aria-valuenow="50" 
+              aria-valuemin="0" 
+              aria-valuemax="100"
+              tabindex="0"
+            >
+              <svg class="ba-handle-arrows" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#C9A96E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 18 3 12 9 6"></polyline>
+                <polyline points="15 6 21 12 15 18"></polyline>
+              </svg>
             </div>
           </div>
-          <!-- AFTER Badge -->
-          <div class="ba-badge ba-after-badge">AFTER</div>
-        </div>
 
-        <!-- Layer 2 (Top): BEFORE Image with clip-path -->
-        <div id="ba-before-layer" class="ba-layer ba-before-layer">
-          <div class="ba-before-visual">
-            <div style="position: absolute; top: 50%; left: 12%; transform: translateY(-50%); text-align: left; pointer-events: none; max-width: 450px;">
-              <span style="font-family: var(--font-display); font-size: clamp(1.4rem, 2.8vw, 2.5rem); color: #3a342c; letter-spacing: 2px; display: block;">RAW SPATIAL FRAMEWORK</span>
-              <p style="font-family: var(--font-body); font-size: 12px; color: #5a5046; margin-top: 6px; letter-spacing: 1px;">INITIAL SITE DISCOVERY</p>
-            </div>
-          </div>
-          <!-- BEFORE Badge -->
-          <div class="ba-badge ba-before-badge">BEFORE</div>
-        </div>
-
-        <!-- Vertical Divider Line -->
-        <div id="ba-divider" class="ba-divider"></div>
-
-        <!-- Drag Handle Circle -->
-        <div id="ba-handle" class="ba-handle">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-            <polyline points="15 18 9 12 15 6" transform="rotate(180 12 12)"></polyline>
-          </svg>
-        </div>
-
-      </div>
-
-      <!-- Below Slider: 3 Editorial Stat Boxes -->
-      <div class="ba-stats-container">
-        <div class="ba-stat-box">
-          <span class="ba-stat-number">200+</span>
-          <span class="ba-stat-label">Projects Completed</span>
-        </div>
-        <div class="ba-stat-divider"></div>
-        <div class="ba-stat-box">
-          <span class="ba-stat-number">15</span>
-          <span class="ba-stat-label">Years of Experience</span>
-        </div>
-        <div class="ba-stat-divider"></div>
-        <div class="ba-stat-box">
-          <span class="ba-stat-number">50+</span>
-          <span class="ba-stat-label">Design Awards</span>
         </div>
       </div>
 
     </div>
 
     <style>
-      .ba-main-heading {
-        font-size: 56px;
+      #before-after {
+        scroll-margin-top: 90px;
       }
 
-      .ba-oscillate-svg {
-        animation: oscillateArrows 2s ease-in-out infinite;
-      }
-
-      @keyframes oscillateArrows {
-        0%, 100% { transform: translateX(-8px); }
-        50% { transform: translateX(8px); }
-      }
-
-      .ba-slider-container {
-        position: relative;
-        width: 100vw;
-        height: 68vh;
+      .ba-showcase-wrapper {
+        background-color: #FAF8F5;
+        padding: 140px 20px 110px;
+        width: 100%;
+        box-sizing: border-box;
         overflow: hidden;
-        cursor: col-resize;
-        user-select: none;
-        touch-action: pan-y;
+        border-top: 1px solid rgba(201, 169, 110, 0.15);
+        border-bottom: 1px solid rgba(201, 169, 110, 0.15);
       }
 
-      .ba-layer {
+      .ba-header {
+        text-align: center;
+        max-width: 680px;
+        margin: 0 auto 48px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .ba-eyebrow {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        color: #C9A96E;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .ba-title {
+        font-family: var(--font-display, 'Playfair Display', serif);
+        font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+        color: #1A1A1A;
+        font-weight: 400;
+        line-height: 1.08;
+        margin-bottom: 12px;
+        letter-spacing: -0.01em;
+      }
+
+      .ba-line {
+        width: 48px;
+        height: 2px;
+        background: #C9A96E;
+        margin: 8px auto 16px;
+      }
+
+      .ba-subtext {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 16px;
+        color: #666666;
+        font-weight: 300;
+        line-height: 1.5;
+        margin: 0 auto;
+        max-width: 54ch;
+        transition-delay: 0.2s;
+      }
+
+      /* Entrance Animation Container */
+      .ba-image-container {
+        width: calc(100% - 80px);
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0;
+        box-sizing: border-box;
+        transform: translateY(15px) scale(1.03);
+        opacity: 0;
+        transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.9s ease;
+        will-change: transform, opacity;
+      }
+
+      .ba-image-container.revealed {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+
+      /* Main Large Slider Frame matching native 681/1024 image aspect ratio with zero black side bars */
+      .ba-slider-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 681 / 1024;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 20px 60px rgba(26, 26, 26, 0.08);
+        background-color: #FAF8F5;
+        user-select: none;
+        -webkit-user-select: none;
+        touch-action: none;
+        cursor: ew-resize;
+      }
+
+      /* Edge-to-Edge Image rendering without black bars */
+      .ba-img {
         position: absolute;
         top: 0;
         left: 0;
         width: 100%;
         height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        pointer-events: none;
+        user-select: none;
+        -webkit-user-drag: none;
+        image-rendering: -webkit-optimize-contrast;
       }
 
-      .ba-after-layer {
+      .ba-img-before {
         z-index: 1;
       }
 
-      .ba-after-visual {
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, #f0e8d8 0%, #e8d5b0 30%, #d4bc90 60%, #f5ede0 100%);
-        position: relative;
-      }
-
-      .ba-after-visual::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background: radial-gradient(circle at center, rgba(255,255,255,0.4) 0%, rgba(201,169,110,0.15) 60%, transparent 100%);
-        pointer-events: none;
-      }
-
-      .ba-before-layer {
-        z-index: 2;
-        clip-path: inset(0 50% 0 0);
-        will-change: clip-path;
-        transition: none;
-      }
-
-      .ba-before-visual {
-        width: 100%;
-        height: 100%;
-        background: linear-gradient(135deg, #b8b0a8 0%, #a09890 30%, #8c8278 60%, #d4c8bc 100%);
-        position: relative;
-      }
-
-      .ba-before-visual::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; width: 100%; height: 100%;
-        background-image: linear-gradient(rgba(80,70,60,0.08) 1px, transparent 1px),
-                          linear-gradient(90deg, rgba(80,70,60,0.08) 1px, transparent 1px);
-        background-size: 50px 50px;
-        pointer-events: none;
-      }
-
-      .ba-badge {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        padding: 6px 14px;
-        border-radius: 4px;
-        font-family: var(--font-body);
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        color: var(--white);
-        z-index: 5;
-      }
-
-      .ba-before-badge {
-        left: 20px;
-        background: rgba(0, 0, 0, 0.55);
-        backdrop-filter: blur(4px);
-      }
-
-      .ba-after-badge {
-        right: 20px;
-        background: rgba(201, 169, 110, 0.85);
-      }
-
-      .ba-divider {
+      /* Clipped Top Layer for AFTER image (inset from left by slider position) */
+      .ba-after-wrapper {
         position: absolute;
         top: 0;
-        left: 50%;
+        left: 0;
+        width: 100%;
         height: 100%;
-        width: 2px;
-        background: rgba(255, 255, 255, 0.9);
-        will-change: left;
-        z-index: 8;
-        transform: translateX(-50%);
+        z-index: 2;
+        overflow: hidden;
+        pointer-events: none;
+        clip-path: inset(0 0 0 50%);
+        will-change: clip-path;
       }
 
+      .ba-img-after {
+        z-index: 2;
+      }
+
+      /* Corner Labels */
+      .ba-label {
+        position: absolute;
+        top: 24px;
+        z-index: 5;
+        padding: 7px 16px;
+        border-radius: 4px;
+        background: rgba(26, 26, 26, 0.75);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        color: #FAF8F5;
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        border: 1px solid rgba(201, 169, 110, 0.35);
+        pointer-events: none;
+        user-select: none;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+      }
+
+      .ba-label-before {
+        left: 24px;
+      }
+
+      .ba-label-after {
+        right: 24px;
+      }
+
+      /* Vertical Divider Line */
+      .ba-divider-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        width: 2px;
+        background-color: #C9A96E;
+        z-index: 6;
+        pointer-events: none;
+        box-shadow: 0 0 12px rgba(0, 0, 0, 0.35);
+        will-change: left;
+      }
+
+      /* Circular Handle */
       .ba-handle {
         position: absolute;
         top: 50%;
         left: 50%;
-        transform: translate(-50%, -50%) scale(1);
+        transform: translate(-50%, -50%);
         width: 52px;
         height: 52px;
-        background: var(--white);
-        border: 2px solid rgba(201, 169, 110, 0.6);
         border-radius: 50%;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        background-color: #FFFFFF;
+        border: 2px solid #C9A96E;
+        box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25), 0 0 0 4px rgba(201, 169, 110, 0.15);
         display: flex;
         align-items: center;
         justify-content: center;
-        z-index: 10;
         cursor: grab;
+        pointer-events: auto;
+        outline: none;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
-      .ba-handle:hover, .ba-handle.active {
-        transform: translate(-50%, -50%) scale(1.1);
-        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.4);
+      .ba-slider-frame:active .ba-handle,
+      .ba-handle:focus-visible {
         cursor: grabbing;
+        transform: translate(-50%, -50%) scale(1.08);
+        box-shadow: 0 6px 28px rgba(0, 0, 0, 0.3), 0 0 0 6px rgba(201, 169, 110, 0.25);
       }
 
-      /* Editorial Stat Boxes */
-      .ba-stats-container {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 48px 20px 80px;
-        background-color: #2D2B27;
-        gap: 40px;
-      }
-
-      .ba-stat-box {
-        text-align: center;
-        flex: 1;
-        max-width: 260px;
-      }
-
-      .ba-stat-number {
-        font-family: var(--font-display);
-        font-size: 52px;
-        color: #C9A96E;
+      .ba-handle-arrows {
         display: block;
-        line-height: 1;
-        margin-bottom: 8px;
+        pointer-events: none;
       }
 
-      .ba-stat-label {
-        font-family: var(--font-body);
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.7);
-        letter-spacing: 0.05em;
-      }
-
-      .ba-stat-divider {
-        width: 1px;
-        height: 60px;
-        background: rgba(201, 169, 110, 0.3);
+      @media (max-width: 991px) {
+        .ba-image-container {
+          width: calc(100% - 40px);
+        }
       }
 
       @media (max-width: 767px) {
-        .ba-main-heading { font-size: 36px; }
-        .ba-slider-container { height: 48vh; }
-        .ba-handle { width: 60px; height: 60px; }
-        .ba-stats-container {
-          flex-direction: column;
-          gap: 28px;
-          padding: 40px 20px 60px;
+        .ba-showcase-wrapper {
+          padding: 100px 16px 80px;
         }
-        .ba-stat-divider {
-          width: 80px;
-          height: 1px;
+        .ba-image-container {
+          width: 100%;
+          padding: 0;
+        }
+        .ba-slider-frame {
+          border-radius: 6px;
+          aspect-ratio: 681 / 1024;
+        }
+        .ba-handle {
+          width: 44px;
+          height: 44px;
+        }
+        .ba-handle-arrows {
+          width: 18px;
+          height: 18px;
+        }
+        .ba-label {
+          top: 14px;
+          padding: 5px 12px;
+          font-size: 10px;
+        }
+        .ba-label-before {
+          left: 14px;
+        }
+        .ba-label-after {
+          right: 14px;
         }
       }
     </style>
   `;
 
-  const container = document.getElementById('ba-slider-container');
-  const beforeLayer = document.getElementById('ba-before-layer');
-  const divider = document.getElementById('ba-divider');
-  const handle = document.getElementById('ba-handle');
+  // Elements
+  const sliderFrame = section.querySelector('#ba-slider-frame');
+  const afterWrapper = section.querySelector('#ba-after-wrapper');
+  const divider = section.querySelector('#ba-divider');
+  const handle = section.querySelector('#ba-handle');
 
-  if (!container || !beforeLayer || !divider || !handle) return;
+  if (!sliderFrame || !afterWrapper || !divider || !handle) return;
 
   let isDragging = false;
-  let currentPercent = 50;
+  let currentPos = 50; // percentage (0 to 100)
+  let rafId = null;
 
-  function updateSlider(percent) {
-    currentPercent = Math.max(2, Math.min(98, percent));
-    divider.style.left = `${currentPercent}%`;
-    handle.style.left = `${currentPercent}%`;
-    beforeLayer.style.clipPath = `inset(0 ${100 - currentPercent}% 0 0)`;
-  }
-
-  function onDrag(clientX) {
-    const rect = container.getBoundingClientRect();
-    let percent = ((clientX - rect.left) / rect.width) * 100;
-    percent = Math.max(2, Math.min(98, percent));
-    requestAnimationFrame(() => updateSlider(percent));
-  }
-
-  // Mouse event listeners
-  const startMouseDrag = (e) => {
-    isDragging = true;
-    handle.classList.add('active');
-    beforeLayer.style.transition = 'none';
-    onDrag(e.clientX);
-  };
-
-  const moveMouseDrag = (e) => {
-    if (!isDragging) return;
-    onDrag(e.clientX);
-  };
-
-  const stopMouseDrag = () => {
-    if (!isDragging) return;
-    isDragging = false;
-    handle.classList.remove('active');
-    beforeLayer.style.transition = 'clip-path 0.15s ease';
-  };
-
-  container.addEventListener('mousedown', startMouseDrag);
-  document.addEventListener('mousemove', moveMouseDrag);
-  document.addEventListener('mouseup', stopMouseDrag);
-
-  // Touch event listeners (passive: true)
-  const startTouchDrag = (e) => {
-    isDragging = true;
-    handle.classList.add('active');
-    beforeLayer.style.transition = 'none';
-    if (e.touches && e.touches[0]) {
-      onDrag(e.touches[0].clientX);
-    }
-  };
-
-  const moveTouchDrag = (e) => {
-    if (!isDragging) return;
-    if (e.touches && e.touches[0]) {
-      onDrag(e.touches[0].clientX);
-    }
-  };
-
-  const stopTouchDrag = () => {
-    if (!isDragging) return;
-    isDragging = false;
-    handle.classList.remove('active');
-    beforeLayer.style.transition = 'clip-path 0.15s ease';
-  };
-
-  container.addEventListener('touchstart', startTouchDrag, { passive: true });
-  document.addEventListener('touchmove', moveTouchDrag, { passive: true });
-  document.addEventListener('touchend', stopTouchDrag, { passive: true });
-
-  // Auto-Demo GSAP Animation on 40% Intersection
-  let hasAutoDemoed = false;
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting && !hasAutoDemoed) {
-          hasAutoDemoed = true;
-          
-          // GSAP Auto-Demo sequence
-          const demoObj = { value: 50 };
-          gsap.timeline()
-            .to(demoObj, {
-              value: 22,
-              duration: 0.9,
-              ease: 'power2.inOut',
-              onUpdate: () => updateSlider(demoObj.value)
-            })
-            .to(demoObj, {
-              value: 50,
-              duration: 0.9,
-              delay: 0.5,
-              ease: 'power2.inOut',
-              onUpdate: () => updateSlider(demoObj.value)
-            });
-        }
+  function updateSlider(pos) {
+    currentPos = Math.max(0, Math.min(100, pos));
+    if (!rafId) {
+      rafId = requestAnimationFrame(() => {
+        // Top AFTER image layer clipped from left by currentPos%
+        afterWrapper.style.clipPath = `inset(0 0 0 ${currentPos}%)`;
+        divider.style.left = `${currentPos}%`;
+        handle.setAttribute('aria-valuenow', Math.round(currentPos));
+        rafId = null;
       });
-    },
-    { threshold: 0.4 }
-  );
+    }
+  }
 
-  observer.observe(section);
+  function getPercentageFromEvent(e) {
+    const rect = sliderFrame.getBoundingClientRect();
+    const clientX = e.touches && e.touches.length > 0 ? e.touches[0].clientX : e.clientX;
+    const x = clientX - rect.left;
+    return (x / rect.width) * 100;
+  }
+
+  function onPointerDown(e) {
+    isDragging = true;
+    try {
+      sliderFrame.setPointerCapture(e.pointerId);
+    } catch (err) {
+      // fallback
+    }
+    updateSlider(getPercentageFromEvent(e));
+  }
+
+  function onPointerMove(e) {
+    if (!isDragging) return;
+    updateSlider(getPercentageFromEvent(e));
+  }
+
+  function onPointerUp(e) {
+    if (isDragging) {
+      isDragging = false;
+      try {
+        sliderFrame.releasePointerCapture(e.pointerId);
+      } catch (err) {
+        // ignore
+      }
+    }
+  }
+
+  // Keyboard accessibility
+  handle.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') {
+      updateSlider(currentPos - 2);
+      e.preventDefault();
+    } else if (e.key === 'ArrowRight') {
+      updateSlider(currentPos + 2);
+      e.preventDefault();
+    } else if (e.key === 'Home') {
+      updateSlider(0);
+      e.preventDefault();
+    } else if (e.key === 'End') {
+      updateSlider(100);
+      e.preventDefault();
+    }
+  });
+
+  // Attach pointer events to slider container
+  sliderFrame.addEventListener('pointerdown', onPointerDown);
+  sliderFrame.addEventListener('pointermove', onPointerMove);
+  sliderFrame.addEventListener('pointerup', onPointerUp);
+  sliderFrame.addEventListener('pointercancel', onPointerUp);
+
+  // Initial position = 50%
+  updateSlider(50);
+
+  // Viewport entrance animation
+  const container = section.querySelector('.ba-image-container');
+  if (container) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            container.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    observer.observe(container);
+  }
 }

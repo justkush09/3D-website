@@ -29,9 +29,9 @@ export function initProcess() {
   ];
 
   const stepsHtml = stepsData
-    .map(step => `
-      <div class="process-step-item">
-        <div class="process-step-circle">
+    .map((step, idx) => `
+      <div class="process-step-item reveal-init" style="transition-delay: ${idx * 160 + 200}ms;">
+        <div class="process-step-circle reveal-scale" style="transition-delay: ${idx * 160 + 250}ms;">
           <span style="font-family: var(--font-display); font-size: 20px; color: #C9A96E; font-weight: 400;">
             ${step.num}
           </span>
@@ -47,24 +47,25 @@ export function initProcess() {
     .join('');
 
   section.innerHTML = `
-    <div class="process-section-wrapper" style="background-color: #1A1A1A; padding: 80px 20px; width: 100%; box-sizing: border-box;">
+    <div class="process-section-wrapper" style="background-color: #1A1A1A; padding: 90px 20px 105px; width: 100%; box-sizing: border-box;">
       <div style="max-width: 1200px; margin: 0 auto;">
         
         <!-- Centered Section Header -->
-        <div style="text-align: center; max-width: 600px; margin: 0 auto 60px;">
-          <p style="font-family: var(--font-body); font-size: 10px; font-weight: 500; color: #C9A96E; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px;">
+        <div style="text-align: center; max-width: 600px; margin: 0 auto 64px; display: flex; flex-direction: column; align-items: center;">
+          <p class="reveal-init" style="font-family: var(--font-body); font-size: 10px; font-weight: 500; color: #C9A96E; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 12px;">
             HOW WE WORK
           </p>
-          <h2 style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); color: #FFFFFF; font-weight: 400; line-height: 1.1; margin: 0;">
-            THE PROCESS
+          <h2 class="mask-reveal-block" style="font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.2rem); color: #FFFFFF; font-weight: 400; line-height: 1.1; margin: 0;">
+            <span class="mask-reveal-text">THE PROCESS</span>
           </h2>
+          <div class="line-draw-x" style="width: 50px; height: 2px; background: #C9A96E; margin: 12px auto 0;"></div>
         </div>
 
         <!-- Steps Grid Container with Connecting Line -->
         <div class="process-steps-container">
           
-          <!-- Thin Horizontal Gold Connecting Line (Desktop Only) -->
-          <div class="process-connecting-line"></div>
+          <!-- Thin Horizontal Gold Connecting Line (Left-to-Right Draw) -->
+          <div class="process-connecting-line line-draw-x" style="transition-delay: 0.15s;"></div>
 
           <!-- 4 Step Items -->
           ${stepsHtml}
@@ -89,7 +90,7 @@ export function initProcess() {
         left: 60px;
         right: 60px;
         height: 1px;
-        background: rgba(201, 169, 110, 0.3);
+        background: rgba(201, 169, 110, 0.4);
         z-index: 1;
         pointer-events: none;
       }
@@ -113,13 +114,14 @@ export function initProcess() {
         background-color: #1A1A1A;
         z-index: 2;
         margin-bottom: 24px;
-        transition: border-color 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+        transition: border-color 0.3s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s ease;
       }
 
       .process-step-item:hover .process-step-circle {
         border-color: #FFFFFF;
         background-color: #262420;
-        transform: scale(1.08);
+        transform: scale(1.12);
+        box-shadow: 0 4px 18px rgba(201, 169, 110, 0.3);
       }
 
       @media (max-width: 767px) {
@@ -137,20 +139,4 @@ export function initProcess() {
       }
     </style>
   `;
-
-  // Staggered GSAP ScrollTrigger Entrance Animation
-  const steps = section.querySelectorAll('.process-step-item');
-  if (steps.length > 0) {
-    gsap.from(steps, {
-      opacity: 0,
-      x: -20,
-      duration: 0.6,
-      stagger: 0.12,
-      ease: 'power2.out',
-      scrollTrigger: {
-        trigger: section,
-        start: 'top 75%'
-      }
-    });
-  }
 }

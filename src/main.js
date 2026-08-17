@@ -10,6 +10,7 @@ import { initBeforeAfter } from './sections/before-after.js';
 import { initServices } from './sections/services.js';
 import { initInteriorTour } from './sections/interior-tour.js';
 import { initPortfolio } from './sections/portfolio.js';
+import { renderProjectCaseStudy } from './sections/project-case-study.js';
 import { initProcess } from './sections/process.js';
 import { initTestimonials } from './sections/testimonials.js';
 import { initMarquee } from './sections/marquee.js';
@@ -18,6 +19,24 @@ import { initCta } from './sections/cta.js';
 import { initFooter } from './sections/footer.js';
 import { initConsultationModal } from './sections/consultation-modal.js';
 import { initAdminDashboard } from './sections/admin-dashboard.js';
+
+// Route Handler for /projects/[slug] case study routing
+function initProjectRouter() {
+  const checkRoute = () => {
+    const path = window.location.pathname;
+    const match = path.match(/\/projects\/([a-z0-9-]+)/i);
+    const overlay = document.getElementById('project-case-study-overlay');
+
+    if (match && match[1]) {
+      renderProjectCaseStudy(match[1]);
+    } else if (overlay) {
+      overlay.style.display = 'none';
+    }
+  };
+
+  window.addEventListener('popstate', checkRoute);
+  checkRoute();
+}
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger);
@@ -90,6 +109,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initServices();
   initInteriorTour();
   initPortfolio();
+  initProjectRouter();
   initProcess();
   initTestimonials();
   initMarquee();
