@@ -2,264 +2,260 @@ export function initInstagram() {
   const section = document.getElementById('instagram');
   if (!section) return;
 
-  const tilesData = [
+  const instaPosts = [
     {
-      label: "Living Space Harmony",
-      image: "/journal-01-living.png",
-      tag: "INTERIOR ARCHITECTURE"
+      image: '/journal-01-living.png',
+      alt: 'Living room styling - Indian Minimalist'
     },
     {
-      label: "Botanical Kitchen Details",
-      image: "/journal-02-kitchen.png",
-      tag: "MATERIALITY & DETAILS"
+      image: '/journal-02-kitchen.png',
+      alt: 'Contemporary kitchen & dining - Indian Minimalist'
     },
     {
-      label: "Golden Hour Illumination",
-      image: "/journal-03-lighting.png",
-      tag: "LIGHTING STUDY"
+      image: '/journal-03-lighting.png',
+      alt: 'Home styling & lighting - Indian Minimalist'
     },
     {
-      label: "Terracotta Artisan Ceramics",
-      image: "/journal-04-ceramics.png",
-      tag: "ARTISANAL CRAFT"
+      image: '/journal-04-ceramics.png',
+      alt: 'Artisan decor & ceramics - Indian Minimalist'
     },
     {
-      label: "Minimalist Linen Textiles",
-      image: "/journal-05-textiles.png",
-      tag: "TEXTILE CURATION"
+      image: '/journal-05-textiles.png',
+      alt: 'Bedroom & minimalist textiles - Indian Minimalist'
     },
     {
-      label: "Italian Joinery Craftsmanship",
-      image: "/journal-06-joinery.png",
-      tag: "CUSTOM JOINERY"
+      image: '/journal-06-joinery.png',
+      alt: 'Home office & custom joinery - Indian Minimalist'
     }
   ];
 
-  const tilesHtml = tilesData
-    .map((tile, idx) => `
-      <a href="#cta" class="insta-tile reveal-init" style="transition-delay: ${idx * 120}ms;">
-        
-        <!-- High Resolution Architectural Image -->
-        <img class="insta-tile-img" src="${tile.image}" alt="${tile.label}" />
-
-        <!-- Gradient Vignette & Title Overlay -->
-        <div class="insta-tile-content">
-          <span class="insta-tile-tag">${tile.tag}</span>
-          <h3 class="insta-tile-label">${tile.label}</h3>
+  const postsHtml = instaPosts
+    .map(
+      (post) => `
+      <a href="https://www.instagram.com/indian.minimalist/" target="_blank" rel="noopener noreferrer" class="insta-post-card">
+        <img src="${post.image}" alt="${post.alt}" class="insta-post-img" />
+        <div class="insta-hover-overlay">
+          <span class="insta-hover-text">VIEW ON INSTAGRAM &rarr;</span>
         </div>
-
-        <!-- Subtle Architectural Instagram Hover Overlay -->
-        <div class="insta-overlay">
-          <span class="insta-hover-icon">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-          </span>
-        </div>
-
       </a>
-    `)
+    `
+    )
     .join('');
 
   section.innerHTML = `
-    <div class="instagram-section-wrapper" style="background-color: #FFFFFF; padding: 95px 20px 115px; width: 100%; box-sizing: border-box;">
-      
-      <!-- Centered Header with Masked Editorial Reveal -->
-      <div style="text-align: center; max-width: 600px; margin: 0 auto 48px; display: flex; flex-direction: column; align-items: center;">
-        <p class="reveal-init" style="font-family: var(--font-body); font-size: 11px; font-weight: 600; color: #C9A96E; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 12px;">
-          DESIGN JOURNAL
+    <div class="instagram-section-container">
+      <!-- Header Area -->
+      <div class="instagram-header">
+        <p class="instagram-eyebrow">FROM INSTAGRAM</p>
+        
+        <a href="https://www.instagram.com/indian.minimalist/" target="_blank" rel="noopener noreferrer" class="instagram-handle-link">
+          <svg class="instagram-svg-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+          <h2 class="instagram-handle-title">@indian.minimalist</h2>
+        </a>
+
+        <div class="instagram-accent-line"></div>
+
+        <p class="instagram-subtitle">
+          Calm &amp; intentional home inspiration, styling ideas and beautiful everyday spaces.
         </p>
+      </div>
 
-        <h2 class="mask-reveal-block" style="font-family: var(--font-display); font-size: clamp(2rem, 3.8vw, 3rem); color: #1A1A1A; font-weight: 400; line-height: 1.1; margin-bottom: 8px;">
-          <span class="mask-reveal-text">FOLLOW OUR JOURNEY</span>
-        </h2>
+      <!-- 6-Image Grid -->
+      <div class="instagram-grid">
+        ${postsHtml}
+      </div>
 
-        <div class="line-draw-x" style="width: 48px; height: 2px; background: #C9A96E; margin: 8px auto 14px;"></div>
-
-        <a href="#" class="reveal-init" style="font-family: var(--font-body); font-size: 15px; color: #C9A96E; font-weight: 500; text-decoration: none; letter-spacing: 0.05em; transition-delay: 0.2s;">
-          @studiointeriors &nbsp;&middot;&nbsp; ARCHITECTURAL ESSAYS
+      <!-- Follow Button -->
+      <div class="instagram-bottom-cta">
+        <a href="https://www.instagram.com/indian.minimalist/" target="_blank" rel="noopener noreferrer" class="instagram-follow-btn">
+          FOLLOW @indian.minimalist &rarr;
         </a>
       </div>
-
-      <!-- 3-Column Responsive Grid with Clean Spacing -->
-      <div class="insta-grid">
-        ${tilesHtml}
-      </div>
-
-      <!-- Centered View All Link -->
-      <div class="reveal-init" style="text-align: center; margin-top: 48px; transition-delay: 0.4s;">
-        <a href="#" class="insta-view-all" style="display: inline-flex; align-items: center; gap: 8px; color: #C9A96E; font-family: var(--font-body); font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; transition: color 0.3s ease, transform 0.3s ease;">
-          View All Essays on Instagram <span style="transition: transform 0.3s ease;" class="insta-arrow">&rarr;</span>
-        </a>
-      </div>
-
     </div>
 
     <style>
-      .insta-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 24px;
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .insta-tile {
-        aspect-ratio: 4 / 3;
-        position: relative;
-        overflow: hidden;
-        display: block;
-        cursor: pointer;
-        text-decoration: none;
-        border-radius: 4px;
+      .instagram-section-container {
         background-color: #1A1A1A;
-        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        padding: 90px 24px 105px;
+        width: 100%;
+        box-sizing: border-box;
+        position: relative;
       }
 
-      .insta-tile-img {
+      .instagram-header {
+        max-width: 650px;
+        margin: 0 auto 48px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .instagram-eyebrow {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        color: #C9A96E;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+      }
+
+      .instagram-handle-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        margin-bottom: 8px;
+        transition: transform 0.3s ease;
+      }
+
+      .instagram-handle-link:hover {
+        transform: translateY(-2px);
+      }
+
+      .instagram-svg-icon {
+        flex-shrink: 0;
+      }
+
+      .instagram-handle-title {
+        font-family: var(--font-display, 'Playfair Display', serif);
+        font-size: clamp(2rem, 3.8vw, 3rem);
+        color: #F8F5EE;
+        font-weight: 400;
+        line-height: 1.1;
+        margin: 0;
+        letter-spacing: 0.01em;
+      }
+
+      .instagram-accent-line {
+        width: 48px;
+        height: 2px;
+        background-color: #C9A96E;
+        margin: 14px auto 16px;
+      }
+
+      .instagram-subtitle {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 300;
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* 6 Images Grid */
+      .instagram-grid {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+        max-width: 1360px;
+        margin: 0 auto 48px;
+      }
+
+      .insta-post-card {
+        position: relative;
+        aspect-ratio: 1 / 1;
+        overflow: hidden;
+        border-radius: 4px;
+        background-color: #242424;
+        display: block;
+        text-decoration: none;
+      }
+
+      .insta-post-img {
         width: 100%;
         height: 100%;
         object-fit: cover;
         object-position: center;
         display: block;
-        transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.65s ease;
-        will-change: transform;
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      .insta-tile-content {
+      .insta-hover-overlay {
         position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        padding: 24px 20px 18px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.25) 60%, rgba(0, 0, 0, 0) 100%);
-        z-index: 4;
-        pointer-events: none;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        opacity: 0;
+        transition: opacity 0.35s ease;
       }
 
-      .insta-tile-tag {
-        font-family: var(--font-body);
-        font-size: 10px;
+      .insta-hover-text {
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
         font-weight: 600;
         color: #C9A96E;
         letter-spacing: 0.16em;
         text-transform: uppercase;
-        display: block;
-        margin-bottom: 4px;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+        text-align: center;
+        transform: translateY(6px);
+        transition: transform 0.35s ease;
       }
 
-      .insta-tile-label {
-        font-family: var(--font-display);
-        font-size: 18px;
-        color: #FFFFFF;
-        font-weight: 400;
-        margin: 0;
-        line-height: 1.25;
-        letter-spacing: -0.01em;
-        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.4s ease;
+      .insta-post-card:hover .insta-post-img {
+        transform: scale(1.06);
       }
 
-      .insta-overlay {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(26, 26, 26, 0.28);
-        opacity: 0;
-        transition: opacity 0.4s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 5;
-      }
-
-      .insta-hover-icon {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: rgba(201, 169, 110, 0.3);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(201, 169, 110, 0.6);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transform: scale(0.85);
-        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      }
-
-      .insta-tile:hover {
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
-      }
-
-      .insta-tile:hover .insta-tile-img {
-        transform: scale(1.04);
-      }
-
-      .insta-tile:hover .insta-tile-label {
-        transform: translateY(-3px);
-        color: #F8F5EE;
-      }
-
-      .insta-tile:hover .insta-overlay {
+      .insta-post-card:hover .insta-hover-overlay {
         opacity: 1;
       }
 
-      .insta-tile:hover .insta-hover-icon {
-        transform: scale(1);
+      .insta-post-card:hover .insta-hover-text {
+        transform: translateY(0);
       }
 
-      .insta-view-all:hover {
-        color: var(--deep-warm);
+      /* Follow Button */
+      .instagram-bottom-cta {
+        display: flex;
+        justify-content: center;
       }
 
-      .insta-view-all:hover .insta-arrow {
-        transform: translateX(4px);
+      .instagram-follow-btn {
+        display: inline-block;
+        background: transparent;
+        color: #C9A96E;
+        border: 1px solid #C9A96E;
+        padding: 12px 32px;
+        font-family: var(--font-body, 'Inter', sans-serif);
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        text-decoration: none;
+        transition: background 0.3s ease, color 0.3s ease;
       }
 
-      @media (max-width: 991px) {
-        .insta-grid {
+      .instagram-follow-btn:hover {
+        background: #C9A96E;
+        color: #1A1A1A;
+      }
+
+      /* Responsive Layout */
+      @media (max-width: 1024px) {
+        .instagram-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 16px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .instagram-section-container {
+          padding: 60px 16px 80px;
+        }
+        .instagram-grid {
           grid-template-columns: repeat(2, 1fr);
-          gap: 20px;
-        }
-      }
-
-      @media (max-width: 767px) {
-        .instagram-section-wrapper {
-          padding: 60px 20px 80px;
-        }
-        .insta-grid {
-          grid-template-columns: 1fr;
-          gap: 24px;
-        }
-        .insta-tile-label {
-          font-size: 16px;
+          gap: 12px;
         }
       }
     </style>
   `;
-
-  // Restrained 3D Tilt (Max 1.5 degrees for quiet luxury aesthetic)
-  const tiles = section.querySelectorAll('.insta-tile');
-  tiles.forEach((tile) => {
-    tile.addEventListener('mousemove', (e) => {
-      const rect = tile.getBoundingClientRect();
-      const x = e.clientX - rect.left - rect.width / 2;
-      const y = e.clientY - rect.top - rect.height / 2;
-      const tiltX = (y / (rect.height / 2)) * -1.5;
-      const tiltY = (x / (rect.width / 2)) * 1.5;
-      tile.style.transform = `perspective(1000px) rotateX(${tiltX.toFixed(2)}deg) rotateY(${tiltY.toFixed(2)}deg)`;
-    });
-
-    tile.addEventListener('mouseleave', () => {
-      tile.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    });
-  });
 }
