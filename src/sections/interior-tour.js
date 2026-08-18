@@ -78,14 +78,27 @@ export function initInteriorTour() {
     </style>
   `;
 
-  // Initialize Canvas Scrub: frames2, 300 frames, pinDistance: 1800px, textRevealAt: 0.90
+  // Initialize Canvas Scrub: frames2, 300 frames, pinDistance: 1800px, textRevealAt: 0.90, deferred preloading
   const canvasScrubInstance = initCanvasScrub({
     cloudFolder: 'frames2',
     canvasId: 'tour-canvas',
     totalFrames: 300,
     pinDistance: '+=1800px',
-    textRevealAt: 0.90
+    textRevealAt: 0.90,
+    autoStartPreload: false
   });
+
+  // Start preloading frames2 ONLY when user approaches section (within 1.5 viewports)
+  if (canvasScrubInstance && canvasScrubInstance.startPreloading) {
+    ScrollTrigger.create({
+      trigger: section,
+      start: 'top 150%',
+      once: true,
+      onEnter: () => {
+        canvasScrubInstance.startPreloading();
+      }
+    });
+  }
 
   const cta = document.getElementById('tour-portfolio-cta');
 

@@ -13,7 +13,7 @@ export function getFrameURL(folder, frameIndex) {
 }
 
 /**
- * Shared High-Performance Canvas Scrub Function
+ * Shared High-Performance Canvas Scrub Engine (Pass 2)
  */
 export function initCanvasScrub({
   cloudFolder,
@@ -21,6 +21,7 @@ export function initCanvasScrub({
   totalFrames = 300,
   pinDistance = '+=1800px',
   textRevealAt = 0.85,
+  autoStartPreload = true,
   onProgress = null,
   onFirstFrameReady = null
 }) {
@@ -40,20 +41,22 @@ export function initCanvasScrub({
   let targetFrameIndex = 0;
   let lastRenderedFrameIndex = -1;
   let rafId = null;
-  let scrollDirection = 1;
+  let scrollDirection = 1; // 1 = down, -1 = up
+  let isPreloadingStarted = false;
 
   const activeDownloads = new Set();
   const downloadQueue = [];
-  const maxConcurrent = isMobile ? 8 : 16; // Fast concurrent preloading queue
-  const maxCacheWindow = isMobile ? 120 : 300; // Sliding memory window
+  const maxConcurrent = isMobile ? 6 : 12;
+  const maxCacheWindow = isMobile ? 90 : 300; // Bounded memory window
 
-  // Get nearest loaded image if target frame is still downloading
+  // Fast O(1) nearest ready image lookup (max 5 frames offset to prevent visual freezing)
   function getNearestLoadedImage(targetIndex) {
     if (images[targetIndex] && images[targetIndex].complete && images[targetIndex].naturalWidth > 0) {
       return images[targetIndex];
     }
-    // Search backward first, then forward
-    for (let offset = 1; offset < totalFrames; offset++) {
+    
+    // Check immediate backward/forward offsets
+    for (let offset = 1; offset <= 5; offset++) {
       const prev = targetIndex - offset * scrollDirection;
       if (prev >= 0 && prev < totalFrames && images[prev] && images[prev].complete && images[prev].naturalWidth > 0) {
         return images[prev];
@@ -63,17 +66,28 @@ export function initCanvasScrub({
         return images[alt];
       }
     }
+
+    // Full search fallback if fast offset search misses
+    for (let offset = 6; offset < totalFrames; offset++) {
+      const prev = targetIndex - offset;
+      if (prev >= 0 && images[prev] && images[prev].complete && images[prev].naturalWidth > 0) {
+        return images[prev];
+      }
+      const next = targetIndex + offset;
+      if (next < totalFrames && images[next] && images[next].complete && images[next].naturalWidth > 0) {
+        return images[next];
+      }
+    }
     return null;
   }
 
-  // Canvas sizing with devicePixelRatio handling
+  // Canvas resolution: DPR 1.0 on mobile for zero GPU lag; DPR 2.0 on desktop
   function resizeCanvas() {
     const parent = canvas.parentElement || document.body;
     const cssWidth = parent.clientWidth || window.innerWidth;
     const cssHeight = parent.clientHeight || window.innerHeight;
     
-    const maxDPR = isMobile ? 1.5 : 2.0;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDPR);
+    const dpr = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 2.0);
 
     canvas.width = Math.round(cssWidth * dpr);
     canvas.height = Math.round(cssHeight * dpr);
@@ -83,7 +97,7 @@ export function initCanvasScrub({
     renderFrame(currentFrameIndex, true);
   }
 
-  // Optimized Render Frame with rAF deduplication
+  // Zero-latency rAF Render Loop
   function renderFrame(index, force = false) {
     currentFrameIndex = Math.min(totalFrames - 1, Math.max(0, index));
     if (!force && currentFrameIndex === lastRenderedFrameIndex) return;
@@ -91,8 +105,7 @@ export function initCanvasScrub({
     const img = getNearestLoadedImage(currentFrameIndex);
     if (!img || img.naturalWidth === 0) return;
 
-    const maxDPR = isMobile ? 1.5 : 2.0;
-    const dpr = Math.min(window.devicePixelRatio || 1, maxDPR);
+    const dpr = isMobile ? 1.0 : Math.min(window.devicePixelRatio || 1, 2.0);
     const cssWidth = canvas.width / dpr;
     const cssHeight = canvas.height / dpr;
 
@@ -120,7 +133,7 @@ export function initCanvasScrub({
     });
   }
 
-  // Memory Eviction Strategy
+  // Bounded Mobile Memory Eviction
   function evictDistantFrames() {
     if (!isMobile) return;
     const loadedIndices = [];
@@ -134,6 +147,7 @@ export function initCanvasScrub({
     const toRemove = loadedIndices.length - maxCacheWindow;
     for (let i = 0; i < toRemove; i++) {
       const idx = loadedIndices[i];
+      // Always retain Frame 0 as anchor
       if (idx !== 0 && Math.abs(idx - currentFrameIndex) > 40) {
         images[idx].src = '';
         images[idx] = null;
@@ -141,9 +155,12 @@ export function initCanvasScrub({
     }
   }
 
-  // Fast Frame Fetcher with immediate assignment & async decode
-  function fetchFrame(index) {
-    if (images[index] || activeDownloads.has(index)) return;
+  // Fast Frame Fetcher
+  function fetchFrame(index, callback) {
+    if (images[index] || activeDownloads.has(index)) {
+      if (callback) callback();
+      return;
+    }
     activeDownloads.add(index);
 
     const img = new Image();
@@ -169,6 +186,7 @@ export function initCanvasScrub({
       }
 
       evictDistantFrames();
+      if (callback) callback();
       processQueue();
     };
 
@@ -199,21 +217,25 @@ export function initCanvasScrub({
         images[index] = fallbackImg;
         loadedCount++;
         activeDownloads.delete(index);
+        if (callback) callback();
         processQueue();
       };
     }
   }
 
-  // Priority Queue Processor
+  // Priority Queue Processor with 30-Frame Directional Lookahead
   function processQueue() {
-    if (downloadQueue.length === 0) return;
+    if (!isPreloadingStarted || downloadQueue.length === 0) return;
 
-    // Sort queue by proximity to targetFrameIndex in direction of scroll
+    // Dynamically score remaining frames:
+    // Frames ahead in scrollDirection within +30 get highest priority (lowest score)
     downloadQueue.sort((a, b) => {
-      const distA = (a - targetFrameIndex) * scrollDirection;
-      const distB = (b - targetFrameIndex) * scrollDirection;
-      const scoreA = distA >= 0 ? distA : Math.abs(distA) * 2;
-      const scoreB = distB >= 0 ? distB : Math.abs(distB) * 2;
+      const diffA = (a - targetFrameIndex) * scrollDirection;
+      const diffB = (b - targetFrameIndex) * scrollDirection;
+
+      const scoreA = (diffA >= 0 && diffA <= 30) ? diffA : (diffA > 30 ? diffA + 100 : Math.abs(diffA) + 200);
+      const scoreB = (diffB >= 0 && diffB <= 30) ? diffB : (diffB > 30 ? diffB + 100 : Math.abs(diffB) + 200);
+
       return scoreA - scoreB;
     });
 
@@ -225,38 +247,53 @@ export function initCanvasScrub({
     }
   }
 
-  function initPreloadQueue() {
-    // 1. Immediately fetch Frame 0 for Fast First Paint
-    fetchFrame(0);
+  // Preloader Manager
+  function startPreloading() {
+    if (isPreloadingStarted) return;
+    isPreloadingStarted = true;
 
-    // 2. Enqueue remaining frames
+    // Populate queue with frames 1..totalFrames - 1
     for (let i = 1; i < totalFrames; i++) {
-      downloadQueue.push(i);
+      if (!images[i]) downloadQueue.push(i);
     }
     processQueue();
   }
 
+  // Fast First Paint: Fetch Frame 0 first ONLY
+  fetchFrame(0, () => {
+    if (autoStartPreload) {
+      // Start background preloader 100ms after Frame 0 renders
+      setTimeout(startPreloading, 100);
+    }
+  });
+
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
-  initPreloadQueue();
 
   const triggerContainer = canvas.closest('section') || canvas.parentElement;
+
+  // Mobile scrub = 0.2 for smooth touch interpolation; Desktop = true for direct feel
+  const scrubSetting = isMobile ? 0.2 : true;
 
   const trigger = ScrollTrigger.create({
     trigger: triggerContainer,
     pin: true,
-    scrub: true,
+    scrub: scrubSetting,
     start: 'top top',
     end: pinDistance,
     onUpdate: (self) => {
       const progress = self.progress;
       const newFrameIndex = Math.min(totalFrames - 1, Math.max(0, Math.floor(progress * (totalFrames - 1))));
 
+      if (!isPreloadingStarted && (progress > 0 || self.isActive)) {
+        startPreloading();
+      }
+
       if (newFrameIndex !== currentFrameIndex) {
         scrollDirection = newFrameIndex > currentFrameIndex ? 1 : -1;
         targetFrameIndex = newFrameIndex;
         scheduleRender();
-        processQueue();
+        processQueue(); // Reprioritize queue based on current frame and scroll direction
       }
 
       const isRevealed = progress >= textRevealAt;
@@ -272,6 +309,7 @@ export function initCanvasScrub({
     trigger,
     images,
     renderFrame,
-    resizeCanvas
+    resizeCanvas,
+    startPreloading
   };
 }

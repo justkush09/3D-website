@@ -70,27 +70,11 @@ function initLoader() {
     if (loaderBar) loaderBar.style.width = '100%';
     setTimeout(() => {
       if (loaderOverlay) loaderOverlay.classList.add('hidden');
-    }, 400);
+    }, 300);
   };
-
-  // Simulate smooth loading progress for initial frame buffer
-  let progress = 0;
-  const progressInterval = setInterval(() => {
-    if (progress < 90) {
-      progress += Math.random() * 20;
-      if (loaderBar) loaderBar.style.width = `${Math.min(90, progress)}%`;
-    }
-  }, 100);
-
-  // Fallback safety hide after 2.5 seconds max
-  setTimeout(() => {
-    clearInterval(progressInterval);
-    hideLoader();
-  }, 2500);
 
   return {
     onFirstFrameReady: () => {
-      clearInterval(progressInterval);
       hideLoader();
     }
   };
