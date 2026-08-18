@@ -60,7 +60,7 @@ export function initInstagram() {
         <div class="instagram-accent-line"></div>
 
         <p class="instagram-subtitle">
-          Calm &amp; intentional home inspiration, styling ideas and beautiful everyday spaces.
+          Design inspiration, thoughtful spaces and everyday moments from Indian Minimalist.
         </p>
       </div>
 
