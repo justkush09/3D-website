@@ -4,19 +4,12 @@ export function initHero(onFirstFrameReady) {
   const section = document.getElementById('hero');
   if (!section) return;
 
-  const isMobile = window.innerWidth < 768;
-
   section.innerHTML = `
     <!-- Full-bleed Canvas Container -->
     <div class="hero-canvas-container" style="position: relative; width: 100vw; height: 100vh; overflow: hidden; background-color: var(--charcoal);">
       
-      ${isMobile ? `
-        <!-- Mobile Image Fallback (<768px) -->
-        <img id="hero-mobile-img" src="/frames1/ezgif-frame-001.png" alt="Indian Minimalist Interior" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;">
-      ` : `
-        <!-- Desktop Full-bleed Canvas (100vw x 100vh) -->
-        <canvas id="hero-canvas" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; display: block; z-index: 1;"></canvas>
-      `}
+      <!-- Full-bleed Canvas (100vw x 100vh) -->
+      <canvas id="hero-canvas" style="position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; object-fit: cover; display: block; z-index: 1;"></canvas>
 
       <!-- Bottom Center Minimal Loading Indicator -->
       <div id="hero-loader-bar-container" style="position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); width: 180px; height: 2px; background: rgba(201, 169, 110, 0.2); z-index: 30; border-radius: 2px; overflow: hidden; transition: opacity 0.4s ease, visibility 0.4s ease;">
@@ -24,7 +17,7 @@ export function initHero(onFirstFrameReady) {
       </div>
 
       <!-- Fixed Text Overlay (Centered with Masked Editorial Reveal) -->
-      <div id="hero-text-overlay" class="revealed ${isMobile ? 'mobile-static' : ''}">
+      <div id="hero-text-overlay" class="revealed">
         
         <p class="hero-top-label revealed" style="font-family: var(--font-body); font-size: 11px; font-weight: 500; color: #C9A96E; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 16px;">
           INDIAN MINIMALIST &nbsp;&middot;&nbsp; ARCHITECTURAL INTERIOR STUDIO
@@ -160,18 +153,15 @@ export function initHero(onFirstFrameReady) {
       /* Mobile Adjustments (<768px) */
       @media (max-width: 767px) {
         #hero-text-overlay {
-          bottom: 30px;
-          left: 50%;
-          transform: translateX(-50%) !important;
           width: 92%;
           text-align: center;
-          opacity: 1 !important;
         }
         .hero-headline {
           font-size: 38px;
         }
         .hero-subtext {
           font-size: 15px;
+        }
         .hero-cta-btn {
           padding: 14px 28px;
           font-size: 12px;
@@ -195,14 +185,8 @@ export function initHero(onFirstFrameReady) {
   };
   window.addEventListener('scroll', handleUserScroll, { passive: true });
 
-  if (isMobile) {
-    if (loaderContainer) loaderContainer.style.display = 'none';
-    if (onFirstFrameReady) onFirstFrameReady();
-    return;
-  }
-
   // Initialize Canvas Scrub with requested specs:
-  // cloudFolder: 'frames1', canvasId: 'hero-canvas', totalFrames: 270, textRevealAt: 0.85
+  // cloudFolder: 'frames1', canvasId: 'hero-canvas', totalFrames: 300, textRevealAt: 0.85
   const canvasScrubInstance = initCanvasScrub({
     cloudFolder: 'frames1',
     canvasId: 'hero-canvas',
@@ -225,7 +209,7 @@ export function initHero(onFirstFrameReady) {
 
   // Listen for revealText event (85% scroll progress)
   section.addEventListener('revealText', (e) => {
-    if (overlayText && !isMobile) {
+    if (overlayText) {
       if (e.detail && e.detail.revealed) {
         overlayText.classList.add('revealed');
       } else {

@@ -115,13 +115,14 @@ export function initCanvasScrub({
     }
   }
 
-  // Preload frames into image array
-  for (let i = 0; i < totalFrames; i++) {
+  // Preload frames into image array — prioritize Frame 0 first for instant initial mobile render
+  function loadFrame(i, onComplete) {
     const img = new Image();
     img.src = getFrameURL(cloudFolder, i);
 
     img.onload = () => {
       handleFrameLoaded(i, img);
+      if (onComplete) onComplete();
     };
 
     img.onerror = () => {
@@ -139,8 +140,17 @@ export function initCanvasScrub({
       const fallbackImg = new Image();
       fallbackImg.src = fallbackCanvas.toDataURL();
       handleFrameLoaded(i, fallbackImg);
+      if (onComplete) onComplete();
     };
   }
+
+  // Load Frame 0 first to ensure instant initial render and onFirstFrameReady trigger
+  loadFrame(0, () => {
+    // Progressively load remaining frames
+    for (let i = 1; i < totalFrames; i++) {
+      loadFrame(i);
+    }
+  });
 
   window.addEventListener('resize', resizeCanvas);
   resizeCanvas();
